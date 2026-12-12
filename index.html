@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirecting to today's prayer…</title>
+    <script>
+    (function() {
+        var schedule = {"0": "Palearctic", "1": "Nearctic", "2": "Afrotropic", "3": "Neotropic", "4": "Australasia", "5": "Indomalaya", "6": "Oceania"};
+        var byRealm = {"Afrotropic": ["congo_basin", "nile_horn", "niger_basin_coast", "western_sahel", "zambezi_plateau", "east_african_rift", "guinea_coast", "highveld_cape", "angolan_escarpment"], "Neotropic": ["caribbean", "central_america", "amazon_orinoco", "andean_highlands", "southern_cone_parana"], "Palearctic": ["arabian_peninsula", "levant_mesopotamia", "hindu_kush", "pontic_steppe", "zagros_persian_plateau", "maghreb_atlas", "loess_plateau_yellow_river", "tethys_gulf", "atlantic_fringe", "rhine_danube_karst", "western_mediterranean", "aral_fergana", "nordic_baltic"], "Indomalaya": ["mekong_irrawaddy", "indo_gangetic_plain", "insular_southeast_asia"], "Nearctic": ["colorado_plateau", "mississippi_delta", "cascadia", "great_lakes_boreal", "great_plains_mississippi", "arctic_boreal"], "Oceania": ["melanesia", "micronesia_polynesia"], "Australasia": ["australia", "aotearoa"]};
+        var fallback = "congo_basin";
+        var day = new Date().getDay();
+        // JS: 0=Sun,1=Mon..6=Sat -> Python: 0=Mon..6=Sun
+        var weekday = day === 0 ? 6 : day - 1;
+        var realm = schedule[weekday];
+        var bios = realm && byRealm[realm];
+        var target = (bios && bios.length > 0) ? bios[0] : fallback;
+        window.location.replace("bioregion/" + target + "/index.html");
+    })();
+    </script>
+</head>
+<body>
+    <noscript>
+        <p>JavaScript is required for automatic redirect.
+           <a href="directory/index.html">Browse all bioregions</a>.</p>
+    </noscript>
+</body>
+</html>
